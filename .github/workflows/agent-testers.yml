@@ -488,7 +488,8 @@ jobs:
   web:
     needs: plan
     if: needs.plan.outputs.web != '[]'
-    runs-on: ubuntu-latest
+    # ubuntu-latest is now 26.04, which Playwright 1.58.0 cannot install its browsers' libraries on.
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
